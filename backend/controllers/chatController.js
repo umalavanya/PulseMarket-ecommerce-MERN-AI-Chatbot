@@ -82,6 +82,8 @@ const handleChatMessage = async (req, res) => {
         orderContextText += `${idx + 1}. Order ID: ${o._id}\n   Date: ${dateStr}\n   Status: ${statusText}\n   Payment: ${paymentText} (${o.paymentMethod})\n   Total Price: $${o.totalPrice}\n   Items: ${itemsSummary}\n   Shipping Address: ${o.shippingAddress.address}, ${o.shippingAddress.city}, ${o.shippingAddress.postalCode}\n\n`;
       });
 
+      
+
       // Try Gemini API call for personalized natural language answer
       const responseText = await callGeminiAI({
         userQuery,
@@ -132,6 +134,7 @@ const handleChatMessage = async (req, res) => {
     if (maxPrice) {
       dbFilter.price = { $lte: maxPrice };
     }
+    
 
     // Extract potential search keywords
     const keywords = ['shoes', 'running', 'leather', 'backpack', 'camera', 'laptop', 'keyboard', 'headphone', 'watch', 'gaming', 'coffee', 'vacuum', 'chair', 'yoga', 'drone', 'earbuds', 'speaker', 'light', 'pet', 'tent'];
