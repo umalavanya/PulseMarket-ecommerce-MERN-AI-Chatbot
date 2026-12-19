@@ -37,6 +37,7 @@ const cartSlice = createSlice({
         );
       } else {
         state.cartItems.push(item);
+        
       }
 
       const prices = calculatePrices(state.cartItems);
