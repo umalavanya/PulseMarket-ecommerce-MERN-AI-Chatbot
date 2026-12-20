@@ -25,6 +25,7 @@ export const createOrder = createAsyncThunk(
         ...orderData,
         isPaid: true,
         paidAt: new Date().toISOString(),
+        
         isDelivered: false,
         createdAt: new Date().toISOString(),
       };
